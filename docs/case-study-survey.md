@@ -57,7 +57,7 @@ other factors are analysed using multivariable logistic regression.
 ## Ethics & registration
 
 Approved by the Bioethics Committee, Medical University of Białystok (protocol
-**APK.002.228.2026**). Registered on ClinicalTrials.gov (NCT pending — see
+**APK.002.228.2026**). Registered on ClinicalTrials.gov ([NCT07855861](https://clinicaltrials.gov/study/NCT07855861); see
 `CLINICAL_TRIALS.md`). GDPR/RODO-compliant and fully anonymous; no participant
 data are published in this repository.
 
