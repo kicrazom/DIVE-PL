@@ -53,21 +53,33 @@
 
   <h2>Full research architecture</h2>
   <p>End-to-end view from governance and the evidence gap, through investigator-led instrument design (with AI-assisted drafting and GPT-5.5 review), REDCap capture, scoring, analysis, the planned paper series, and the open-science layer.</p>
-  <div class="table-scroll" style="border:1px solid var(--rule);border-radius:8px;padding:0.6rem;background:#fff;">
-    <div id="arch" role="img" aria-label="DIVE-PL research architecture: governance, evidence gap, questionnaire design, instrument domains, REDCap capture, processing and scoring, statistical analysis, scientific outputs, and the open-science layer." style="max-height:80vh;overflow:auto;color:#333;">Loading diagram…</div>
+  <div id="arch-box" style="border:1px solid var(--rule);border-radius:8px;padding:0.6rem;background:var(--code-bg);width:min(96vw,1400px);position:relative;left:50%;transform:translateX(-50%);overflow:auto;max-height:92vh;cursor:zoom-in;" title="Click to zoom in / out">
+    <div id="arch" role="img" aria-label="DIVE-PL research architecture: governance, evidence gap, questionnaire design, instrument domains, REDCap capture, processing and scoring, statistical analysis, scientific outputs, and the open-science layer." style="color:var(--muted);">Loading diagram…</div>
     <script type="module">
       // Rendered in the browser from docs/architecture.mmd (single source of truth).
-      const el = document.getElementById('arch');
+      const el = document.getElementById('arch'), box = document.getElementById('arch-box');
       try {
         const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
-        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', flowchart: { useMaxWidth: false } });
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', flowchart: { useMaxWidth: false },
+          themeVariables: { darkMode: true, background: '#0a141b', fontFamily: '"IBM Plex Sans", system-ui, sans-serif',
+            primaryColor: '#0c2435', primaryTextColor: '#f1f6f8', primaryBorderColor: '#2f9fd6', lineColor: '#7d8c95',
+            clusterBkg: '#08161f', clusterBorder: '#24404f', titleColor: '#f1f6f8', edgeLabelBackground: '#0a141b', tertiaryTextColor: '#b4c0c7' } });
         const src = await (await fetch('architecture.mmd')).text();
         el.innerHTML = (await mermaid.render('archsvg', src)).svg;
+        const svg = el.querySelector('svg'), full = svg.getAttribute('width');
+        // fit: whole diagram inside the viewport; click toggles natural size with scrolling
+        const fit = (on) => { svg.removeAttribute('width'); svg.removeAttribute('height');
+          svg.style.cssText = on ? 'display:block;margin:0 auto;max-width:100%;height:calc(92vh - 1.4rem);width:auto;' : 'display:block;max-width:none;';
+          if (!on && full) svg.setAttribute('width', full);
+          box.style.cursor = on ? 'zoom-in' : 'zoom-out'; box.dataset.fit = on ? '1' : ''; };
+        fit(true);
+        box.addEventListener('click', () => fit(!box.dataset.fit));
       } catch (e) {
         el.innerHTML = 'Diagram could not be rendered. <a href="https://github.com/kicrazom/DIVE-PL/blob/main/docs/architecture.mmd">View it on GitHub</a>.';
       }
     </script>
   </div>
+  <p class="muted">Click the diagram to zoom in; click again to fit it to the window.</p>
   <p class="muted">Source (Mermaid): <a href="https://github.com/kicrazom/DIVE-PL/blob/main/docs/architecture.mmd"><code>docs/architecture.mmd</code></a>. Investigators own design &amp; orchestration; Claude / Cowork builds and operates the REDCap instrument; GPT-5.5 reviews items; human-in-the-loop oversees every stage.</p>
 
 
