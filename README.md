@@ -7,6 +7,11 @@
 [![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE-CODE)
 [![License: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20977890.svg)](https://doi.org/10.5281/zenodo.20977890)
+[![ClinicalTrials.gov](https://img.shields.io/badge/ClinicalTrials.gov-NCT07855861-blue.svg)](https://clinicaltrials.gov/study/NCT07855861)
+
+> **The case-study survey is live.** Adults (18+) who have dived (scuba or freediving) at least once in the past 24 months can take part. The questionnaire is anonymous, in Polish, and takes about 12–18 minutes: **[open the survey](https://redcap.umb.edu.pl/surveys/?s=HXXCJKWA9E8A9CEY)**. Registered as [NCT07855861](https://clinicaltrials.gov/study/NCT07855861); ethics approval APK.002.228.2026 (Medical University of Białystok). Details: [case study page](https://kicrazom.github.io/DIVE-PL/survey.html).
+>
+> **Badanie jest uruchomione.** Zapraszamy osoby pełnoletnie, które nurkowały (ze sprzętem lub na bezdechu) co najmniej raz w ciągu ostatnich 24 miesięcy. Ankieta jest anonimowa i dobrowolna: **[przejdź do ankiety](https://redcap.umb.edu.pl/surveys/?s=HXXCJKWA9E8A9CEY)**.
 
 **Authors:** Łukasz Minarowski, MD, PhD ([ORCID](https://orcid.org/0000-0002-2536-3508)) · Jakub Matuk, BEng ([ORCID](https://orcid.org/0009-0002-8986-8609)) · Maksymilian Lech — Department of Respiratory Physiopathology, Medical University of Białystok, Poland
 
