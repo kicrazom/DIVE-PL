@@ -54,7 +54,19 @@
   <h2>Full research architecture</h2>
   <p>End-to-end view from governance and the evidence gap, through investigator-led instrument design (with AI-assisted drafting and GPT-5.5 review), REDCap capture, scoring, analysis, the planned paper series, and the open-science layer.</p>
   <div class="table-scroll" style="border:1px solid var(--rule);border-radius:8px;padding:0.6rem;background:#fff;">
-    <img src="assets/architecture.svg" alt="DIVE-PL research architecture: governance, evidence gap, questionnaire design, instrument domains, REDCap capture, processing and scoring, statistical analysis, scientific outputs, and the open-science layer." style="width:100%;height:auto;min-width:760px;">
+    <div id="arch" role="img" aria-label="DIVE-PL research architecture: governance, evidence gap, questionnaire design, instrument domains, REDCap capture, processing and scoring, statistical analysis, scientific outputs, and the open-science layer." style="max-height:80vh;overflow:auto;color:#333;">Loading diagram…</div>
+    <script type="module">
+      // Rendered in the browser from docs/architecture.mmd (single source of truth).
+      const el = document.getElementById('arch');
+      try {
+        const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', flowchart: { useMaxWidth: false } });
+        const src = await (await fetch('architecture.mmd')).text();
+        el.innerHTML = (await mermaid.render('archsvg', src)).svg;
+      } catch (e) {
+        el.innerHTML = 'Diagram could not be rendered. <a href="https://github.com/kicrazom/DIVE-PL/blob/main/docs/architecture.mmd">View it on GitHub</a>.';
+      }
+    </script>
   </div>
   <p class="muted">Source (Mermaid): <a href="https://github.com/kicrazom/DIVE-PL/blob/main/docs/architecture.mmd"><code>docs/architecture.mmd</code></a>. Investigators own design &amp; orchestration; Claude / Cowork builds and operates the REDCap instrument; GPT-5.5 reviews items; human-in-the-loop oversees every stage.</p>
 
